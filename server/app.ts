@@ -1,10 +1,10 @@
 import express from 'express';
 import type { BasketItem, Mode, Priority } from '../src/lib/types';
-import { RETAILERS } from './catalog';
-import { configure, demoEnabled } from './config';
-import { listIntegrations } from './adapters';
-import { catalogue, optimise, productDetail, search, suggest, type SortKey } from './engine';
-import { loadLive } from './live';
+import { RETAILERS } from './catalog.js';
+import { configure, demoEnabled } from './config.js';
+import { listIntegrations } from './adapters.js';
+import { catalogue, optimise, productDetail, search, suggest, type SortKey } from './engine.js';
+import { loadLive } from './live.js';
 
 configure(process.env);
 

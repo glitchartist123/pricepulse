@@ -15,11 +15,11 @@ import type {
   StorePlan,
   StorePlanLine,
 } from '../src/lib/types';
-import { PRODUCTS as DEMO_PRODUCTS, RETAILERS, SAMPLE_HISTORY, SAMPLE_OFFERS } from './catalog';
-import { loadLive, liveHistory, type LiveSnapshot } from './live';
-import { demoEnabled } from './config';
-import { listIntegrations } from './adapters';
-import { parseBudget } from '../src/lib/format';
+import { PRODUCTS as DEMO_PRODUCTS, RETAILERS, SAMPLE_HISTORY, SAMPLE_OFFERS } from './catalog.js';
+import { loadLive, liveHistory, type LiveSnapshot } from './live.js';
+import { demoEnabled } from './config.js';
+import { listIntegrations } from './adapters.js';
+import { parseBudget } from '../src/lib/format.js';
 
 const STOP = new Set(['the', 'a', 'an', 'for', 'of', 'in', 'on', 'and', 'best', 'cheap', 'cheapest', 'price', 'prices', 'find', 'show', 'me', 'under', 'below', 'within', 'buy', 'get']);
 
