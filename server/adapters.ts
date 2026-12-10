@@ -1,5 +1,5 @@
 import type { IntegrationInfo, IntegrationStatus, Mode } from '../src/lib/types';
-import { demoEnabled, getEnv } from './config';
+import { demoEnabled, getEnv } from './config.js';
 
 interface Definition {
   retailerId: string;

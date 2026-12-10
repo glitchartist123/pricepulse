@@ -2,8 +2,8 @@ import 'dotenv/config';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 import express from 'express';
-import app from './app';
-import { demoEnabled } from './config';
+import app from './app.js';
+import { demoEnabled } from './config.js';
 
 const port = Number(process.env.PORT ?? 3000);
 const isProd = process.env.NODE_ENV === 'production';
