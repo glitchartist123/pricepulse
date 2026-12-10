@@ -321,7 +321,7 @@ export default function Home() {
                 <div className="flex items-center gap-2 text-[12px] font-medium">
                   <Store size={13} className="text-forest" /> One store
                 </div>
-                <p className="mt-3 font-serif text-[24px] leading-none">—₹396</p>
+                <p className="mt-3 font-serif text-[24px] leading-none">₹396</p>
                 <p className="mt-1 text-[11.5px] text-muted">Zepto · 1 order · 11 min</p>
                 <ul className="mt-3 space-y-1 text-[11.5px] text-muted">
                   <li className="flex justify-between"><span>Items</span><span>₹365</span></li>
