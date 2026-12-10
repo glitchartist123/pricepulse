@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-sand text-ink font-sans;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: #d9dcc9;
+    color: #302820;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif font-normal tracking-tight;
+    font-variation-settings: 'SOFT' 0, 'WONK' 0;
+  }
+  a { color: inherit; }
+  :focus-visible {
+    outline: 2px solid #77805d;
+    outline-offset: 2px;
+  }
+  input, select, textarea, button { font: inherit; }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-7 lg:px-10;
+  }
+  .surface {
+    @apply rounded-2xl border border-line bg-card shadow-soft;
+  }
+  .hairline {
+    @apply border-line;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.18em] text-muted;
+  }
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 0;
+    background: currentColor;
+    transition: width 260ms ease;
+  }
+  .link-underline:hover::after {
+    width: 100%;
+  }
+  .grain {
+    background-image: radial-gradient(rgba(48, 40, 32, 0.045) 1px, transparent 1px);
+    background-size: 4px 4px;
+  }
+  .card-hover {
+    transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(48, 40, 32, 0.05), 0 18px 40px -18px rgba(48, 40, 32, 0.28);
+    border-color: #cfc4b3;
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
