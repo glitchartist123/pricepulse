@@ -85,7 +85,7 @@ Docs: <https://affiliate.flipkart.com/api-docs/af_overview.html>
 2. PricePulse reads them through `getEnv`. The Admin page marks the store as `connected`.
 3. The adapters in `server/adapters.ts` then map the official response fields to `Offer` records, with
    `provenance: 'live'` and the real retrieval time.
-4. If a key is missing or rejected, PricePulse shows no price. PricePulse never fills the gap with a guess.
+4. If a key is missing or rejected, the store shows no price. PricePulse never fills the gap with a guess.
 
 Until then, grocery prices come from **Open Prices (Open Food Facts)**. Those are real, dated store prices from a
 licensed open dataset, and each one carries its store name and the date it was recorded.
