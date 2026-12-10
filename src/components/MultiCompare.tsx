@@ -10,6 +10,8 @@ interface Match {
   term: string;
   product: Product | null;
   price: number | null;
+  /** Store that has the lowest price for this product on its own. */
+  store: string | null;
 }
 
 const EXAMPLE = 'milk\nbread\neggs';
@@ -48,7 +50,15 @@ export default function MultiCompare({ mode, demo }: { mode: Mode; demo: boolean
       for (const term of terms) {
         const r = await api.search({ q: term, mode, sort: 'lowest', demo });
         const best = pickResult(r.results, term);
-        found.push({ term, product: best?.product ?? null, price: best?.lowestTotal ?? null });
+        // Offers arrive cheapest first. Name the store with the lowest price, even if the
+        // store that serves the whole list is a different one.
+        const cheapest = best?.offers.find((o) => o.price !== null && o.availability !== 'out_of_stock') ?? null;
+        found.push({
+          term,
+          product: best?.product ?? null,
+          price: cheapest?.total ?? cheapest?.price ?? null,
+          store: cheapest?.retailerName ?? null,
+        });
       }
       setMatches(found);
       const matched = found.filter((f) => f.product);
@@ -92,6 +102,13 @@ export default function MultiCompare({ mode, demo }: { mode: Mode; demo: boolean
     return [...rows.values()].sort((a, b) => b.lines.length - a.lines.length || a.subtotal - b.subtotal);
   })();
   const partial = coverage[0] ?? null;
+
+  // A cheaper store for one line, when the store that serves the whole list charges more.
+  const cheaperStore = (productId: string) => {
+    const line = opt?.lines.find((l) => l.productId === productId);
+    const cheap = line?.offers.find((o) => o.price !== null && o.availability !== 'out_of_stock') ?? null;
+    return cheap && cheap.retailerId !== plan?.retailerId ? cheap : null;
+  };
 
   return (
     <div className="mt-7 grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:items-start">
@@ -156,7 +173,9 @@ export default function MultiCompare({ mode, demo }: { mode: Mode; demo: boolean
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[12.5px]">{m.product?.name ?? `No match for “${m.term}”`}</span>
                     <span className="block truncate text-[11px] text-muted">
-                      {m.product ? `${m.product.variant} · ${m.product.brand}` : m.term}
+                      {m.product
+                        ? `${m.product.variant} · ${m.product.brand}${m.store ? ` · lowest at ${m.store}` : ''}`
+                        : m.term}
                     </span>
                   </span>
                   <span className={`shrink-0 text-[12px] ${m.product ? 'text-forest' : 'text-muted'}`}>
@@ -194,29 +213,33 @@ export default function MultiCompare({ mode, demo }: { mode: Mode; demo: boolean
                 <div className="px-5 py-4">
                   <p className="text-[12.5px] leading-relaxed">{opt.recommended.reason}</p>
                   <ul className="mt-3 divide-y divide-line">
-                    {plan.lines.map((l) => (
-                      <li key={l.productId} className="flex items-center justify-between gap-3 py-2.5">
-                        <span className="min-w-0">
-                          <span className="block truncate text-[12.5px]">{l.name}</span>
-                          <span className="block truncate text-[11px] text-muted">
-                            {l.variant} · qty {l.qty}
+                    {plan.lines.map((l) => {
+                      const cheaper = cheaperStore(l.productId);
+                      return (
+                        <li key={l.productId} className="flex items-center justify-between gap-3 py-2.5">
+                          <span className="min-w-0">
+                            <span className="block truncate text-[12.5px]">{l.name}</span>
+                            <span className="block truncate text-[11px] text-muted">
+                              {l.variant} · qty {l.qty}
+                              {cheaper && ` · lowest ${inr(cheaper.total ?? cheaper.price)} at ${cheaper.retailerName}`}
+                            </span>
                           </span>
-                        </span>
-                        <span className="flex shrink-0 items-center gap-3">
-                          <Badge tone="sand">{inr(l.lineTotal)}</Badge>
-                          {l.url && (
-                            <a
-                              href={l.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-[11.5px] text-forest hover:underline"
-                            >
-                              Open <ArrowUpRight size={11} />
-                            </a>
-                          )}
-                        </span>
-                      </li>
-                    ))}
+                          <span className="flex shrink-0 items-center gap-3">
+                            <Badge tone="sand">{inr(l.lineTotal)}</Badge>
+                            {l.url && (
+                              <a
+                                href={l.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-[11.5px] text-forest hover:underline"
+                              >
+                                Open <ArrowUpRight size={11} />
+                              </a>
+                            )}
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
                   <div className="mt-3 rounded-xl border border-line bg-sand p-3 text-[12px]">
                     <div className="flex justify-between py-0.5"><span className="text-muted">Items</span><span>{inr(plan.subtotal)}</span></div>
